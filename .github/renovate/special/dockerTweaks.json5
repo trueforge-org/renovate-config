@@ -96,6 +96,16 @@
       ],
       pinDigests: false,
     },
+    {
+      description: [
+        'Do not pin digests in app compose files and CI files',
+      ],
+      matchFileNames: [
+        'apps/*/docker-compose.yaml',
+        'apps/*/ci/**',
+      ],
+      pinDigests: false,
+    },
    {
       matchDatasources: [
         'docker',
