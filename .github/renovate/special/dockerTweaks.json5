@@ -98,13 +98,16 @@
     },
     {
       description: [
-        'Do not pin digests in app compose files and CI files',
+        'Do not pin or update digests in app compose files and CI files',
       ],
       matchFileNames: [
         'apps/*/docker-compose.yaml',
         'apps/*/ci/**',
       ],
       pinDigests: false,
+      digest: {
+        enabled: false,
+      },
     },
    {
       matchDatasources: [
