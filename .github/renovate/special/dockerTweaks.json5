@@ -105,9 +105,6 @@
         'apps/*/ci/**',
       ],
       pinDigests: false,
-      digest: {
-        enabled: false,
-      },
     },
    {
       matchDatasources: [
