@@ -13,8 +13,9 @@
     {
       "customType": "regex",
       "description": ["Process Grafana dashboards"],
-      "fileMatch": [
-        "(^|/)kubernetes/.+\\.ya?ml(?:\\.j2)?$"
+      "managerFilePatterns": [
+        "/(^|/)kubernetes/.+\\.ya?ml(?:\\.j2)?$/",
+        "/(^|/)charts/[^/]+/[^/]+/values\\.ya?ml$/"
       ],
       "matchStrings": [
         "depName=\"(?<depName>.*)\"\\n(?<indentation>\\s+)id: (?<packageName>\\d+)\\n.+revision: (?<currentValue>\\d+)"
