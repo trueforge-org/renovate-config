@@ -22,14 +22,14 @@
       ],
       "autoReplaceStringTemplate": "depName=\"{{{depName}}}\"\n{{{indentation}}}id: {{{packageName}}}\n{{{indentation}}}revision: {{{newValue}}}",
       "datasourceTemplate": "custom.grafana-dashboards",
-      "versioningTemplate": "regex:^(?<major>\\d+)$"
+      "versioningTemplate": "regex:^(?<minor>\\d+)$"
     }
   ],
   "packageRules": [
     {
       "addLabels": ["renovate/grafana-dashboard"],
       "matchDatasources": ["custom.grafana-dashboards"],
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": ["minor"],
       "semanticCommitType": "chore",
       "semanticCommitScope": "grafana-dashboards",
       "commitMessageTopic": "dashboard {{depName}}",
