@@ -4,11 +4,11 @@
     {
       "customType": "regex",
       "description": ["Process YAML custom dependencies"],
-      "fileMatch": [
-        "kubernetes/.+\\.ya?ml$",
-        "clusters/.+\\.ya?ml$",
-        "(^|/)talos/clustertool\\.ya?ml$",
-        ".sh$"
+      "managerFilePatterns": [
+        "/kubernetes/.+\\.ya?ml$/",
+        "/clusters/.+\\.ya?ml$/",
+        "/(^|/)talos/clustertool\\.ya?ml$/",
+        "/.sh$/"
       ],
       "matchStrings": [
         // # renovate: datasource=github-releases depName=k3s-io/k3s
@@ -27,6 +27,16 @@
         "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( repository=(?<registryUrl>\\S+))?\\n.+?\"(?<currentValue>\\S+)\""
       ],
       "datasourceTemplate": "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}"
+    },
+    {
+      "customType": "regex",
+      "description": ["Track the Helm major for the common chart tests"],
+      "managerFilePatterns": ["/^\\.github/workflows/common-tests\\.yaml$/"],
+      "matchStrings": ["(?:^|\\n)[ \\t]*HELM_MAJOR:[ \\t]+(?<currentValue>v\\d+)[ \\t]*(?:\\r?\\n|$)"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "helm/helm",
+      "extractVersionTemplate": "^(?<version>v\\d+)\\.\\d+\\.\\d+$",
+      "versioningTemplate": "regex:^v(?<major>\\d+)$"
     },
     //// TODO: verify if we need/use this logic at all
     // {
