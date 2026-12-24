@@ -50,6 +50,34 @@
         '{"releases":[{"version": computer.Linux.version}]}',
       ],
     },
+    firefox: {
+      defaultRegistryUrlTemplate: 'https://product-details.mozilla.org/1.0/firefox_versions.json',
+      format: 'json',
+      transformTemplates: [
+        '{"releases":[{"version": LATEST_FIREFOX_VERSION}]}',
+      ],
+    },
+    vintagestory: {
+      defaultRegistryUrlTemplate: 'https://api.vintagestory.at/lateststable.txt',
+      format: 'plain',
+    },
+    // The changelog links every Community release, as community/26.01.html for version 26.1
+    observium: {
+      defaultRegistryUrlTemplate: 'https://changelog.observium.org/',
+      format: 'html',
+      transformTemplates: [
+        '{"releases":[releases[$contains(version, /^community\\/\\d+\\.\\d+\\.html$/)].{"version": $replace(version, /^community\\/(\\d+)\\.0?(\\d+)\\.html$/, "$1.$2")}]}',
+      ],
+    },
+    // The versions of the next two come from the file names, see extractVersion in packageRules
+    megasync: {
+      defaultRegistryUrlTemplate: 'https://mega.nz/linux/repo/Debian_12/amd64/',
+      format: 'html',
+    },
+    yacy: {
+      defaultRegistryUrlTemplate: 'https://download.yacy.net/',
+      format: 'html',
+    },
   },
   customManagers: [
     {
@@ -82,6 +110,23 @@
     },
   ],
   packageRules: [
+    {
+      description: ['Read MEGAsync versions from the package names'],
+      matchDatasources: ['custom.megasync'],
+      extractVersion: '^megasync_(?<version>\\d[\\d.]*-[\\d.]+)_amd64\\.deb$',
+    },
+    {
+      description: ['Read YaCy versions from the archive names'],
+      matchDatasources: ['custom.yacy'],
+      extractVersion: '^yacy_v(?<version>\\d.+)\\.tar\\.gz$',
+    },
+    {
+      description: ['XWiki publishes on its own Maven server, release candidates included'],
+      matchDatasources: ['maven'],
+      matchPackageNames: ['org.xwiki.platform:**'],
+      registryUrls: ['https://maven.xwiki.org/releases'],
+      allowedVersions: '!/-rc-/',
+    },
     {
       matchDatasources: [
         'docker',
