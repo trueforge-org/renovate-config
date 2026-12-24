@@ -39,6 +39,13 @@
       "addlabels": ["requires/approval"]
     },
     {
+      // The image switched to FileBrowser Quantum, which restarted at 2.x. The tag of the original app is still in the registry
+      "description": ["Block the FileBrowser version from before the switch to FileBrowser Quantum"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["oci.trueforge.org/containerforge/filebrowser"],
+      "allowedVersions": "!/^2\\.63\\.23$/"
+    },
+    {
       "description": ["Keep minor and patch updates of the common library in one branch"],
       "matchManagers": ["helm-values"],
       "matchFileNames": ["charts/library/common/**", "charts/library/common-test/**"],
