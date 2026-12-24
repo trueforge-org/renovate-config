@@ -46,6 +46,14 @@
       "allowedVersions": "!/^2\\.63\\.23$/"
     },
     {
+      // Renovate reads the version input of azure/setup-helm as Helm itself. That input only takes a version, so pinning it fails
+      "description": ["Do not pin digests for Helm versions in workflows"],
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-releases"],
+      "matchDepNames": ["helm"],
+      "pinDigests": false
+    },
+    {
       "description": ["Keep minor and patch updates of the common library in one branch"],
       "matchManagers": ["helm-values"],
       "matchFileNames": ["charts/library/common/**", "charts/library/common-test/**"],
