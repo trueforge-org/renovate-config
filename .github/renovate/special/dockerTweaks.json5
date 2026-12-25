@@ -87,7 +87,10 @@
         '/(^|/)docker-bake\\.hcl$/',
       ],
       matchStrings: [
-        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\n.+ = "(?<currentValue>[^"]+)"',
+        // The options are optional, and other comment lines may stand between the annotation and the version.
+        // The second string is for extractVersion before versioning. A name can be used only once in a string.
+        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( registryUrl=(?<registryUrl>\\S+))?( versioning=(?<versioning>\\S+))?( extractVersion=(?<extractVersion>\\S+))?[ \\t]*(\\n[ \\t]*//[ \\t]*([^\\sr\\n]|r[^e\\n]|re[^n\\n])[^\\n]*)*\\n[ \\t]*default[ \\t]*=[ \\t]*"(?<currentValue>[^"]+)"',
+        'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( registryUrl=(?<registryUrl>\\S+))? extractVersion=(?<extractVersion>\\S+) versioning=(?<versioning>\\S+)[ \\t]*(\\n[ \\t]*//[ \\t]*([^\\sr\\n]|r[^e\\n]|re[^n\\n])[^\\n]*)*\\n[ \\t]*default[ \\t]*=[ \\t]*"(?<currentValue>[^"]+)"',
       ],
       datasourceTemplate: '{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}',
       versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
