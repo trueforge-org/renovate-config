@@ -61,6 +61,10 @@
       defaultRegistryUrlTemplate: 'https://api.vintagestory.at/lateststable.txt',
       format: 'plain',
     },
+    'channels-dvr': {
+      defaultRegistryUrlTemplate: 'https://cdn.channelsdvr.net/dvr/latest.txt',
+      format: 'plain',
+    },
     // The changelog links every Community release, as community/26.01.html for version 26.1
     observium: {
       defaultRegistryUrlTemplate: 'https://changelog.observium.org/',
