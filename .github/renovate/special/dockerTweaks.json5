@@ -82,6 +82,16 @@
       defaultRegistryUrlTemplate: 'https://download.yacy.net/',
       format: 'html',
     },
+    // The GitLab servers of KDE and freedesktop.org block the user agent of our Renovate, and that
+    // stops the whole run. The next two read the servers that the Dockerfiles download from.
+    digikam: {
+      defaultRegistryUrlTemplate: 'https://mirrors.mit.edu/kde/stable/digikam/',
+      format: 'html',
+    },
+    'xorg-server': {
+      defaultRegistryUrlTemplate: 'https://www.x.org/archive/individual/xserver/',
+      format: 'html',
+    },
   },
   customManagers: [
     {
@@ -128,6 +138,17 @@
       description: ['Read YaCy versions from the archive names'],
       matchDatasources: ['custom.yacy'],
       extractVersion: '^yacy_v(?<version>\\d.+)\\.tar\\.gz$',
+    },
+    {
+      description: ['Read digiKam versions from the folder names'],
+      matchDatasources: ['custom.digikam'],
+      extractVersion: '^(\\./)?(?<version>\\d+\\.\\d+\\.\\d+)/$',
+    },
+    {
+      description: ['Read xorg-server versions from the archive names. KasmVNC has a patch for version 21 only'],
+      matchDatasources: ['custom.xorg-server'],
+      extractVersion: '^xorg-server-(?<version>\\d+\\.\\d+\\.\\d+)\\.tar\\.gz$',
+      allowedVersions: '<22',
     },
     {
       description: ['XWiki publishes on its own Maven server, release candidates included'],
