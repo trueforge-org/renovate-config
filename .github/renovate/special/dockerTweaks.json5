@@ -91,6 +91,8 @@
         // The second string is for extractVersion before versioning. A name can be used only once in a string.
         'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( registryUrl=(?<registryUrl>\\S+))?( versioning=(?<versioning>\\S+))?( extractVersion=(?<extractVersion>\\S+))?[ \\t]*(\\n[ \\t]*//[ \\t]*([^\\sr\\n]|r[^e\\n]|re[^n\\n])[^\\n]*)*\\n[ \\t]*default[ \\t]*=[ \\t]*"(?<currentValue>[^"]+)"',
         'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( registryUrl=(?<registryUrl>\\S+))? extractVersion=(?<extractVersion>\\S+) versioning=(?<versioning>\\S+)[ \\t]*(\\n[ \\t]*//[ \\t]*([^\\sr\\n]|r[^e\\n]|re[^n\\n])[^\\n]*)*\\n[ \\t]*default[ \\t]*=[ \\t]*"(?<currentValue>[^"]+)"',
+        // Versions pinned to a commit: currentValue in the annotation is the branch, the default is the commit.
+        'datasource=(?<datasource>git-refs) depName=(?<depName>\\S+) currentValue=(?<currentValue>\\S+)[ \\t]*(\\n[ \\t]*//[ \\t]*([^\\sr\\n]|r[^e\\n]|re[^n\\n])[^\\n]*)*\\n[ \\t]*default[ \\t]*=[ \\t]*"(?<currentDigest>[0-9a-f]{7,40})"',
       ],
       datasourceTemplate: '{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}',
       versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
