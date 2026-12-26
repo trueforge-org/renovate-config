@@ -82,6 +82,12 @@
       defaultRegistryUrlTemplate: 'https://download.yacy.net/',
       format: 'html',
     },
+    // Ubuntu has Chromium only as a snap, so our image installs the Debian package. The deb datasource
+    // reads only Packages.gz, and the Debian security archive has only Packages.xz.
+    'debian-chromium': {
+      defaultRegistryUrlTemplate: 'https://security.debian.org/debian-security/pool/updates/main/c/chromium/',
+      format: 'html',
+    },
     // The GitLab servers of KDE and freedesktop.org block the user agent of our Renovate, and that
     // stops the whole run. The next two read the servers that the Dockerfiles download from.
     digikam: {
@@ -156,6 +162,25 @@
       matchPackageNames: ['org.xwiki.platform:**'],
       registryUrls: ['https://maven.xwiki.org/releases'],
       allowedVersions: '!/-rc-/',
+    },
+    {
+      // An annotation holds one registryUrl, so it can name only one suite. An annotation with its own
+      // registryUrl keeps it. The suite must match the Ubuntu version of the base images.
+      description: ['Look up apt packages without a registryUrl in all suites of Ubuntu 26.04'],
+      matchManagers: ['custom.regex'],
+      matchDatasources: ['deb'],
+      matchFileNames: ['**/docker-bake.hcl'],
+      matchJsonata: ['$count(registryUrls[$ != null]) = 0'],
+      registryUrls: [
+        'https://archive.ubuntu.com/ubuntu?suite=resolute&components=main,universe&binaryArch=amd64',
+        'https://archive.ubuntu.com/ubuntu?suite=resolute-updates&components=main,universe&binaryArch=amd64',
+        'https://archive.ubuntu.com/ubuntu?suite=resolute-security&components=main,universe&binaryArch=amd64',
+      ],
+    },
+    {
+      description: ['Read the Chromium versions for Debian 13 from the package names'],
+      matchDatasources: ['custom.debian-chromium'],
+      extractVersion: '^(\\./)?chromium_(?<version>\\d+(\\.\\d+)+)-[^_]+~deb13u\\d+_amd64\\.deb$',
     },
     {
       matchDatasources: [
