@@ -65,13 +65,11 @@
       defaultRegistryUrlTemplate: 'https://cdn.channelsdvr.net/dvr/latest.txt',
       format: 'plain',
     },
-    // The changelog links every Community release, as community/26.01.html for version 26.1
+    // The Observium changelog needs a login, and its versions.php is out of date for the Community Edition.
+    // The FreeBSD port follows that edition. The version comes from a line of its Makefile, see extractVersion in packageRules
     observium: {
-      defaultRegistryUrlTemplate: 'https://changelog.observium.org/',
-      format: 'html',
-      transformTemplates: [
-        '{"releases":[releases[$contains(version, /^community\\/\\d+\\.\\d+\\.html$/)].{"version": $replace(version, /^community\\/(\\d+)\\.0?(\\d+)\\.html$/, "$1.$2")}]}',
-      ],
+      defaultRegistryUrlTemplate: 'https://raw.githubusercontent.com/freebsd/freebsd-ports/main/net-mgmt/observium/Makefile',
+      format: 'plain',
     },
     // The versions of the next two come from the file names, see extractVersion in packageRules
     megasync: {
@@ -135,6 +133,11 @@
     },
   ],
   packageRules: [
+    {
+      description: ['Read the Observium version from the Makefile of the FreeBSD port'],
+      matchDatasources: ['custom.observium'],
+      extractVersion: '^(DISTVERSION|PORTVERSION)=\\s*(?<version>\\d+(\\.\\d+)+)$',
+    },
     {
       description: ['Read MEGAsync versions from the package names'],
       matchDatasources: ['custom.megasync'],
